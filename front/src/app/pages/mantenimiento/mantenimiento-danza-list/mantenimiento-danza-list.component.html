@@ -1,0 +1,82 @@
+<div class="container py-3">
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Filtros de búsqueda</h2>
+      <form class="row g-3" aria-label="Filtros de búsqueda de danzas">
+        <div class="col-12 col-md-6">
+          <label for="filtroNombre" class="form-label">Nombre</label>
+          <input id="filtroNombre" type="text" class="form-control" placeholder="Ingrese nombre de la danza" />
+        </div>
+        <div class="col-12 col-md-6">
+          <label for="filtroOrigen" class="form-label">Origen</label>
+          <input id="filtroOrigen" type="text" class="form-control" placeholder="Ingrese origen" />
+        </div>
+        <div class="col-12 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-primary">Buscar</button>
+          <button type="button" class="btn btn-outline-secondary">Limpiar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body table-wrapper">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Origen</th>
+              <th scope="col">Ritmo</th>
+              <th scope="col">Vestimenta</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">
+                <button type="button" class="btn btn-primary" (click)="abrirAgregar()">Agregar</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (danza of danzas(); track danza.id) {
+            <tr>
+              <td>{{ danza.id }}</td>
+              <td>{{ getDescripcionTipo(danza.idTipo) }}</td>
+              <td>{{ danza.nombre }}</td>
+              <td>{{ danza.origen }}</td>
+              <td>{{ danza.ritmo }}</td>
+              <td>{{ danza.vestimenta }}</td>
+              <td>{{ danza.descripcion }}</td>
+              <td>
+                <button type="button" class="btn btn-sm btn-warning me-2" (click)="abrirEditar(danza)">
+                  Editar
+                </button>
+                <button type="button" class="btn btn-sm btn-danger" (click)="eliminarDanza(danza)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="8" class="text-center">No hay registros para mostrar.</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  @if (mostrarModal) {
+    <div class="modal-backdrop-custom" (click)="cerrarModal()"></div>
+    <div class="modal-custom" role="dialog" aria-modal="true" aria-label="Ventana de danza">
+      <app-mantenimiento-danza-editar
+        [danza]="danzaSeleccionada"
+        [tiposDanza]="tiposDanza"
+        [modo]="modoEdicion"
+        (cancelado)="cerrarModal()"
+        (guardado)="onGuardado()"
+      />
+    </div>
+  }
+</div>

@@ -1,0 +1,59 @@
+<div class="card border-0">
+  <div class="card-header bg-white">
+    <h3 class="h5 mb-0">{{ modo() === 'editar' ? 'Editar danza' : 'Agregar danza' }}</h3>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="form" class="row g-3" (ngSubmit)="onGuardar()">
+
+      <div class="col-12 col-md-6">
+        <label for="idTipo" class="form-label">Tipo de danza</label>
+        <select id="idTipo" class="form-select" formControlName="idTipo">
+          <option value="0" disabled>-- Seleccione --</option>
+          @for (tipo of tiposDanza(); track tipo.id) {
+            <option [value]="tipo.id">{{ tipo.descripcion }}</option>
+          }
+        </select>
+        @if (form.controls.idTipo.touched && form.controls.idTipo.invalid) {
+          <div class="invalid-feedback d-block">El tipo es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input id="nombre" type="text" class="form-control" formControlName="nombre" />
+        @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+          <div class="invalid-feedback d-block">El nombre es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="origen" class="form-label">Origen</label>
+        <input id="origen" type="text" class="form-control" formControlName="origen" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="ritmo" class="form-label">Ritmo</label>
+        <input id="ritmo" type="text" class="form-control" formControlName="ritmo" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="vestimenta" class="form-label">Vestimenta</label>
+        <input id="vestimenta" type="text" class="form-control" formControlName="vestimenta" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <input id="descripcion" type="text" class="form-control" formControlName="descripcion" />
+      </div>
+
+      <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="onCancelar()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="cargando">
+          {{ cargando ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
